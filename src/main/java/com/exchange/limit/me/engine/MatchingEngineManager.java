@@ -22,22 +22,24 @@ public class MatchingEngineManager {
 
     @PostConstruct
     public void initialize() {
-        int threadPoolSize = tradingPairConfig.getTradingPairs().size();
-        executorService = Executors.newFixedThreadPool(threadPoolSize, r -> {
-            Thread thread = new Thread(r);
-            thread.setDaemon(true);
-            thread.setName("MatchingEngine-" + thread.getId());
-            return thread;
-        });
+        int threadPoolSize = Math.max(1, tradingPairConfig.getTradingPairs().size());
+        if (!tradingPairConfig.getTradingPairs().isEmpty()) {
+            executorService = Executors.newFixedThreadPool(threadPoolSize, r -> {
+                Thread thread = new Thread(r);
+                thread.setDaemon(true);
+                thread.setName("MatchingEngine-" + thread.getId());
+                return thread;
+            });
 
-        log.info("MatchingEngineManager: Initializing Matching Engine Manager with {} threads for {} trading pairs",
+            log.info("MatchingEngineManager: Initializing Matching Engine Manager with {} threads for {} trading pairs",
                 threadPoolSize, tradingPairConfig.getTradingPairs().size());
 
-        for (String tradingPair : tradingPairConfig.getTradingPairs()) {
-            String baseSymbol = tradingPair.split("_")[0];
-            MatchingEngine engine = new MatchingEngine(baseSymbol);
-            engines.put(baseSymbol, engine);
-            executorService.submit(engine);
+            for (String tradingPair : tradingPairConfig.getTradingPairs()) {
+                String baseSymbol = tradingPair.split("_")[0];
+                MatchingEngine engine = new MatchingEngine(baseSymbol);
+                engines.put(baseSymbol, engine);
+                executorService.submit(engine);
+            }
         }
 
         log.info("MatchingEngineManager: MatchingEngineManager initialized successfully");
