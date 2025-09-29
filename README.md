@@ -132,9 +132,11 @@
     
     ```
   
+### Screenshots for Test coverage
+
+![coverage.png](images/coverage.png)
 
 ### Screenshots from Postman showing the requests and responses for the above curl commands
-
 ![img.png](images/img.png)
 ![img_1.png](images/img_1.png)
 ![img_2.png](images/img_2.png)
