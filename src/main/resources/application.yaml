@@ -1,0 +1,19 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: spot-trader
+
+exchange:
+  trading-pairs:
+    - BTC_USDT
+    - ETH_USDT
+    - SOL_USDT
+
+logging:
+  level:
+    com.exchange.limit: INFO
+    root: WARN
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
